@@ -85,7 +85,7 @@ api.example.com	http://127.0.0.1:8080
 api.example.com/v2/	http://127.0.0.1:9000
 ```
 
-`host + path` prefix (1.2.1+): longest path wins; the browser URL stays the original host.
+`host + path` prefix (1.2.1+): longest path wins; the browser URL stays the original host. Edit from the right-rail **Forward** panel or **Proxy → Forward Rules**.
 
 Website: [Map Route docs](https://devpeek.ypgao.com/en/docs/map-route/)
 
@@ -93,7 +93,7 @@ Website: [Map Route docs](https://devpeek.ypgao.com/en/docs/map-route/)
 
 ## Export / import full config
 
-DevPeek can export settings (including rules) from **Preferences → Export config**. Use that to backup before trying examples.
+DevPeek can export settings (including rules) from **Settings → Export Configuration**. You can also drop a `.dpconfig` file onto the main window. Use that to backup before trying examples. The export can include SSL include/exclude lists, Mock, encrypt/decrypt configs, param transform, and forward rules.
 
 Website: [Install & preferences](https://devpeek.ypgao.com/en/docs/install/)
 
@@ -103,3 +103,5 @@ Website: [Install & preferences](https://devpeek.ypgao.com/en/docs/install/)
 
 - [Param transform explainer](../docs/param-transform.md)
 - [Quick start](../docs/quick-start.md)
+- [Android companion](../docs/android-app.md)
+- [WebSocket & WS Flow](../docs/websocket.md)

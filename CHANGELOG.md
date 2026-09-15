@@ -3,7 +3,35 @@
 > **Canonical changelog (full detail, all versions):**  
 > [devpeek.ypgao.com/changelog](https://devpeek.ypgao.com/en/changelog/) · [中文](https://devpeek.ypgao.com/changelog/)
 >
-> This file lists **recent stable highlights** for GitHub Releases and search indexing. It is not a copy of the website.
+> This file lists **recent highlights** for GitHub Releases and search indexing. It is not a copy of the website. The site changelog may lag the desktop Beta.
+
+---
+
+## 1.4.0 Beta
+
+**Theme:** Android scan-to-connect, file transfer, and WS Flow as a virtual server.
+
+- **Android companion:** scan the Phone-panel QR (or paste / type an address); a system VPN sends HTTP(S) to this DevPeek without editing Wi‑Fi proxy. Recent computers are remembered; the VPN drops when the desktop proxy disappears.
+- **CA on the phone:** after connect, Android **Settings → Install certificate** saves `devpeek-ca.crt` and opens system settings. Certificate-download QR remains for browsers that are not using the app.
+- **Transfer:** text, images, and files (up to 2 GB) between the Phone panel and the app, on a channel that does **not** enter the capture list.
+- **WS Flow:** save/enable single-file Flow; `# upstream off` acts as a virtual server. Validate before apply. Text-frame intercept, simulate send, and HAR export on live sessions.
+- Capture polish: keep pinned rows when clearing; JSON preview/lightbox; collaboration panel cleanup.
+
+Website how-to (ahead of the site changelog): [Android](https://devpeek.ypgao.com/en/docs/android-app/) · [WebSocket](https://devpeek.ypgao.com/en/docs/websocket/)
+
+---
+
+## 1.3.1
+
+**Theme:** SSL exclude list, Mock multi-select delete, refresh proxy connections.
+
+- SSL config is two columns: **include** (decrypt) and **exclude** (tunnel). Exclude wins when both match. Origin-certificate mismatch can add the host to exclude in one click.
+- Excluded CONNECT rows are labeled in the list; details show which exclude rule hit.
+- Mock sidebar: multi-select delete; deleting a scene can keep or drop its rules.
+- **Refresh proxy connections** drops upstream host/connection cache so hosts edits apply without restarting DevPeek.
+- macOS auto-update uses separate Apple Silicon and Intel feeds.
+
+[Full 1.3.1 notes on website →](https://devpeek.ypgao.com/en/changelog/1.3.1/) · [中文](https://devpeek.ypgao.com/changelog/1.3.1/)
 
 ---
 

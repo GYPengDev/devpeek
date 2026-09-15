@@ -13,8 +13,8 @@ body:
     id: version
     attributes:
       label: DevPeek version
-      description: From About → DevPeek (e.g. 1.3.0)
-      placeholder: "1.3.0"
+      description: From About → DevPeek (e.g. 1.3.1 or 1.4.0-beta.5)
+      placeholder: "1.4.0-beta.5"
     validations:
       required: true
 
@@ -38,7 +38,7 @@ body:
       description: Numbered steps. Include proxy/SSL setup if relevant.
       placeholder: |
         1. Install DevPeek ...
-        2. Set phone proxy to ...
+        2. Connect the phone (Android scan, or Wi-Fi proxy) ...
         3. ...
     validations:
       required: true
@@ -61,7 +61,7 @@ body:
     id: logs
     attributes:
       label: Logs or screenshots
-      description: Gear menu → Developer Tools console, or redacted screenshots. No secrets/PII.
+      description: Redacted screenshots or console output. No secrets/PII.
 
   - type: checkboxes
     id: terms

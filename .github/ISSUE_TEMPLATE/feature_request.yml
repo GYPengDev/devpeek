@@ -40,6 +40,7 @@ body:
         - Param transform
         - Mock / breakpoints
         - WebSocket / WS Flow
+        - Android companion
         - Mobile debug / replay
         - Collaboration
         - Auto-update

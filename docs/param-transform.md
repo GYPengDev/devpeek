@@ -10,7 +10,7 @@ This page explains the **two layers** and when DevPeek’s param transform helps
 
 | Layer | What you get | Fix when broken |
 |-------|--------------|-----------------|
-| **Transport (HTTPS MITM)** | Readable HTTP headers & body | CA on device + host in SSL decrypt scope |
+| **Transport (HTTPS MITM)** | Readable HTTP headers & body | CA on device + host in SSL **include** (and not on **exclude**) |
 | **Application (param transform)** | Readable business fields inside JSON/query | Transform rules on specific keys |
 
 If your list is full of `CONNECT` tunnels and empty bodies, fix **layer 1** first.
@@ -42,17 +42,23 @@ Capture → copy ciphertext → external script → edit → paste back → hope
 Capture → view/edit plaintext in DevPeek → Mock or resend → auto re-encrypt outbound
 ```
 
-Rules apply in **request details**, **Mock matching**, and **debug/resend APIs** — they share the same plaintext view.
+Rules apply in:
+
+- **Center details** — request/response **Param transform** sub-tab (read-only plaintext vs ciphertext)
+- **Mock tamper dialog** — bound fields edit as plaintext; Continue re-encrypts
+- **Debug API drawer** — same plaintext edit, encrypt on send
+
+They share one rule set. Capture list rows still store the original wire bytes.
 
 ---
 
 ## Rule types (conceptual)
 
-DevPeek supports layered rules; exact dialogs are on the website:
+DevPeek splits “how to encrypt/decrypt” from “which request/field”:
 
-1. **Built-in transforms** — common Base64 / encoding helpers
-2. **Script transforms** — JavaScript for AES, custom signing prep, multi-field logic
-3. **Rule wizard** — pick features from a captured request instead of guessing JSON paths
+1. **Encrypt/decrypt configs** — **Proxy → Encrypt/decrypt** (built-in Base64 / AES helpers, or JavaScript)
+2. **Param transform rules** — **Proxy → Param transform rules**, or right-click a capture row and use the wizard
+3. **Re-encrypt** must be on if you want to edit plaintext in Mock / Debug API and write ciphertext back. Decrypt-only algorithms stay read-only.
 
 Start from one field on one endpoint, then expand.
 
@@ -87,12 +93,12 @@ You edit `phone` in the UI. DevPeek serializes and encrypts before the request l
 ## Getting started
 
 1. Complete [quick start](./quick-start.md) until HTTPS bodies are visible.
-2. Open a request with encrypted fields → create a transform rule from that request.
-3. Verify plaintext in detail view, then try **Mock** on the same endpoint.
+2. Open a request with encrypted fields → right-click → **Param transform**.
+3. Verify plaintext in the details sub-tab, then try **Mock** or **Debug API** on the same endpoint.
 
 Full manual: [devpeek.ypgao.com/docs/param-transform](https://devpeek.ypgao.com/en/docs/param-transform/)
 
-Example configs (coming soon): [examples/](../examples/)
+Example configs: [examples/](../examples/)
 
 ---
 
@@ -100,3 +106,4 @@ Example configs (coming soon): [examples/](../examples/)
 
 - [Charles alternative — why teams add DevPeek](./charles-alternative.md)
 - [Mobile H5 debugging](./mobile-h5-debugging.md)
+- [WebSocket & WS Flow](./websocket.md) (long-lived connections use Flow, not HTTP param transform)
